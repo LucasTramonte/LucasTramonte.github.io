@@ -233,6 +233,28 @@
             <div class="tile">
               <div class="tile is-parent">
                 <article class="tile is-child notification">
+                  <p class="title" style="font-size: 24px">LeadScore AI: Lead Prioritization</p>
+                  <figure class="image is-4by3">
+                    <img
+                      class="modal-trigger"
+                      data-target="project-20-modal"
+                      src="img/leadscore_gain_curve.png"
+                      alt="Gain curve: share of conversions captured when leads are worked in score order"
+                      style="object-fit: cover"
+                    />
+                  </figure>
+                </article>
+              </div>
+              <div class="tile is-parent"></div>
+              <div class="tile is-parent"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tile is-ancestor">
+          <div class="tile is-vertical is-12">
+            <div class="tile">
+              <div class="tile is-parent">
+                <article class="tile is-child notification">
                   <p class="title" style="font-size: 24px">ArabicaAI · Factored Hackathon 2026</p>
                   <figure class="image is-4by3">
                     <img
@@ -1439,6 +1461,45 @@
               <span class="tag">Materials Selection</span>
               <span class="tag">Optimization</span>
               <span class="tag">CAD</span>
+            </div>
+          </div>
+        </section>
+        <footer class="modal-card-foot">
+          <button class="button is-success">Close</button>
+        </footer>
+      </div>
+    </div>
+    <div id="project-20-modal" class="modal">
+      <div class="modal-background"></div>
+      <div class="modal-card">
+        <header class="modal-card-head">
+          <p class="modal-card-title">LeadScore AI: Lead Prioritization</p>
+          <button class="delete" aria-label="close"></button>
+        </header>
+        <section class="modal-card-body">
+          <div>
+            <figure class="image is-4by3">
+              <img src="img/leadscore_gain_curve.png" alt="Gain curve: share of conversions captured when leads are worked in score order" style="object-fit: contain" />
+            </figure>
+          </div>
+
+          <div class="content">
+            <p class="title is-4">
+              <a href="https://github.com/LucasTramonte/LeadScore-AI-Lead-Prioritization-System" target="_blank">Link to the project</a>
+            </p>
+            <p>
+              A system that ranks B2B sales leads by their chance of converting, so a sales team knows who to call first. It ships as a REST API, a Streamlit dashboard and a Docker stack, with CI, security scans and red-team tests.
+            </p>
+            <p>
+              The part I care about most is the evaluation. Cross-validation is grouped by company, thresholds and model choice never touch test data, and a time-based backtest checks the model against the future. The honest result is modest: out-of-fold AUC around 0.65, and the top 20% of leads capture about 31% of conversions against 20% at random. As a monthly forecast it is no better than guessing the average, so it is a ranking tool, not a forecaster. A PDF report covers the KPIs, Pareto analysis, calibration and an odds-ratio table.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">scikit-learn</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">Docker</span>
+              <span class="tag">GitHub Actions</span>
             </div>
           </div>
         </section>
