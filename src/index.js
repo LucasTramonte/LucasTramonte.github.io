@@ -49,22 +49,51 @@ var $modals = getAll('.modal');
 var $modalTriggers = getAll('.modal-trigger');
 var $modalCloses = getAll('.modal-card-head .delete, .modal-card-foot .button');
 
-if ($modalTriggers.length > 0) {
-    $modalTriggers.forEach(function ($el) {
-        $el.addEventListener('click', function () {
-            var target = $el.dataset.target;
-            openModal(target);
-        });
-    });
-}
+var lastTrigger = null;
 
-if ($modalCloses.length > 0) {
-    $modalCloses.forEach(function ($el) {
-        $el.addEventListener('click', function () {
-            closeModals();
-        });
+$modalTriggers.forEach(function ($el) {
+    // Make every image trigger reachable and operable from the keyboard
+    $el.setAttribute('role', 'button');
+    $el.setAttribute('tabindex', '0');
+    $el.setAttribute('aria-haspopup', 'dialog');
+
+    $el.addEventListener('click', function () {
+        lastTrigger = $el;
+        openModal($el.dataset.target);
     });
-}
+    $el.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            $el.click();
+        }
+    });
+});
+
+$modals.forEach(function ($el) {
+    var $title = $el.querySelector('.modal-card-title');
+    $el.setAttribute('role', 'dialog');
+    $el.setAttribute('aria-modal', 'true');
+    if ($title) {
+        $title.id = $title.id || $el.id + '-title';
+        $el.setAttribute('aria-labelledby', $title.id);
+    }
+    var $background = $el.querySelector('.modal-background');
+    if ($background) {
+        $background.addEventListener('click', closeModals);
+    }
+});
+
+$modalCloses.forEach(function ($el) {
+    $el.addEventListener('click', function () {
+        closeModals();
+    });
+});
+
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+        closeModals();
+    }
+});
 
 function openModal(target) {
     var $target = document.getElementById(target);
@@ -75,6 +104,10 @@ function openModal(target) {
 
     rootEl.classList.add('is-clipped');
     $target.classList.add('is-active');
+    var $close = $target.querySelector('.modal-card-head .delete');
+    if ($close) {
+        $close.focus();
+    }
     auditLog('modal:open', { target: target });
     var carouselId = target + '-carousel';
 
@@ -93,10 +126,16 @@ function openModal(target) {
 }
 
 function closeModals() {
+    var wasOpen = $modals.some(function ($el) {
+        return $el.classList.contains('is-active');
+    });
     rootEl.classList.remove('is-clipped');
     $modals.forEach(function ($el) {
         $el.classList.remove('is-active');
     });
+    if (wasOpen && lastTrigger) {
+        lastTrigger.focus();
+    }
     auditLog('modal:close-all');
 }
 
