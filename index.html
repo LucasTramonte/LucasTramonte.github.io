@@ -252,8 +252,8 @@
                     <img
                       class="modal-trigger"
                       data-target="project-20-modal"
-                      src="img/leadscore_gain_curve.png"
-                      alt="Gain curve: share of conversions captured when leads are worked in score order"
+                      src="img/leadscore_overview.png"
+                      alt="Hand-drawn sketch: ranking leads by score so sales call the most promising first; the top 30% of leads bring 42% of sales"
                       style="object-fit: cover"
                     />
                   </figure>
@@ -1470,19 +1470,32 @@
         <section class="modal-card-body">
           <div>
             <figure class="image is-4by3">
-              <img src="img/leadscore_gain_curve.png" alt="Gain curve: share of conversions captured when leads are worked in score order" style="object-fit: contain" />
+              <img src="img/leadscore_overview.png" alt="Hand-drawn sketch: ranking leads by score so sales call the most promising first; the top 30% of leads bring 42% of sales" style="object-fit: contain" />
             </figure>
           </div>
 
           <div class="content">
+            <p>
+              Sales teams rarely have time to call every lead. LeadScore AI gives each new lead a score for its chance of buying, so the team can start with the most promising ones. It runs as an API with a dashboard, and every number below comes from predictions on companies the model had never seen.
+            </p>
+            <p class="has-text-weight-semibold">Key numbers</p>
+            <ul>
+              <li>The top 30% of leads brought 42% of the sales. Calling at random would bring 30%.</li>
+              <li>About 6 extra sales for every 100 calls compared with random order.</li>
+              <li>The bottom half of the list still held about 40% of sales, so the score decides the order of calls, not who gets ignored.</li>
+            </ul>
+            <p class="has-text-weight-semibold">What I learned</p>
+            <ul>
+              <li>The gain is real but modest (the 95% range for the top 30% is 36% to 49% of sales), because the dataset is small: 300 leads.</li>
+              <li>It does not predict monthly sales: the forecast error is about the same as guessing the average.</li>
+              <li>One field, days since first contact, drives most of the signal, and it may leak the outcome. Worth checking in any real CRM.</li>
+              <li>Along the way, security tests found a flaw that let a crafted request run code on the server. It is fixed and covered by tests.</li>
+            </ul>
+            <p>
+              Built with Python, scikit-learn, FastAPI, Streamlit, Docker and GitHub Actions. A PDF report in the repository covers the KPIs, Pareto analysis and calibration.
+            </p>
             <p class="title is-4">
               <a href="https://github.com/LucasTramonte/LeadScore-AI-Lead-Prioritization-System" target="_blank">Link to the project</a>
-            </p>
-            <p>
-              A system that ranks B2B sales leads by their chance of converting, so a sales team knows who to call first. It ships as a REST API, a Streamlit dashboard and a Docker stack, with CI, security scans and red-team tests.
-            </p>
-            <p>
-              The part I care about most is the evaluation. Cross-validation is grouped by company, thresholds and model choice never touch test data, and a time-based backtest checks the model against the future. The honest result is modest: out-of-fold AUC around 0.65, and the top 20% of leads capture about 31% of conversions against 20% at random. As a monthly forecast it is no better than guessing the average, so it is a ranking tool, not a forecaster. A PDF report covers the KPIs, Pareto analysis, calibration and an odds-ratio table.
             </p>
             <div class="tags">
               <span class="tag">Python</span>
